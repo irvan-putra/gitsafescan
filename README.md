@@ -111,3 +111,7 @@ locally) are counted in the report but do not change the exit code. Git
 errors while listing history stop the scan with exit 2, but a missing
 individual blob is only counted as skipped. Treat the skipped line as
 coverage you did not get. This is not a full audit.
+
+---
+
+Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.
