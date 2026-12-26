@@ -1,0 +1,25 @@
+name: tests
+
+# The scanner has had tests since it was written and no workflow ever ran
+# them: a red test could not turn anything red. This runs them, and fails
+# under 100% statement and branch coverage of gitsafescan.py (ci/coverage.sh).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # Pinned: an unpinned coverage could change what counts as a branch and
+      # turn the gate red or green without a line of this repository changing.
+      - run: pip install coverage==7.16.2
+      - name: tests, with coverage at 100%
+        run: sh ci/coverage.sh
