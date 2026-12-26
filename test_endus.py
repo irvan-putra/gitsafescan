@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Tests for gitsafescan.py using synthetic repositories built in temp dirs.
+Tests for endus.py using synthetic repositories built in temp dirs.
 
 All content is fabricated for testing. Run with:
-  python3 -m unittest -v test_gitsafescan.py
+  python3 -m unittest -v test_endus.py
 """
 
 import contextlib
@@ -17,10 +17,10 @@ import unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPT = os.path.join(HERE, "gitsafescan.py")
+SCRIPT = os.path.join(HERE, "endus.py")
 
 sys.path.insert(0, HERE)
-import gitsafescan as g  # noqa: E402
+import endus as g  # noqa: E402
 
 # Fabricated test-only values. Not real credentials.
 FAKE_AWS_KEY = "AKIA" + "IOSFODNN7EXAMPLE"  # matches AWS docs example shape
@@ -307,7 +307,7 @@ class RepoCase(RepoFixture):
         commit_file(self.repo, "a.txt", "hello\n", "x")
         r = run_script(self.repo, ["--json", os.path.join(self.outside, "no", "r.json")])
         self.assertEqual(r.returncode, 2)
-        self.assertNotIn("gitsafescan report", r.stdout)
+        self.assertNotIn("endus report", r.stdout)
 
     def test_control_characters_in_paths_are_escaped(self):
         commit_file(self.repo, "evil\n[HIGH] fake.txt", "k=AKIAABCDEFGHIJKLMNOP\n", "x")
@@ -546,7 +546,7 @@ class UnexpectedFailureTests(RepoFixture):
 
     def test_debug_prints_the_traceback(self):
         with mock.patch.object(g, "scan_working_tree", side_effect=ValueError("boom")), \
-                mock.patch.dict(os.environ, {"GITSAFESCAN_DEBUG": "1"}):
+                mock.patch.dict(os.environ, {"ENDUS_DEBUG": "1"}):
             buf = io.StringIO()
             with contextlib.redirect_stderr(buf):
                 code = g.main([self.repo])

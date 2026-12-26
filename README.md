@@ -1,4 +1,4 @@
-# gitsafescan v0.1.0
+# endus v0.1.0
 
 A small, standalone, inspectable script that checks a Git repository's
 **current files and full commit history** for things you probably don't want
@@ -37,10 +37,10 @@ Version 0.1.0. Built for the "should I make this repo public?" question.
 ## Usage
 
 ```bash
-python3 gitsafescan.py /path/to/repo
-python3 gitsafescan.py /path/to/repo --json /tmp/report.json   # outside the repo
-python3 gitsafescan.py . --no-history          # current files only (faster)
-python3 gitsafescan.py . --include-untracked   # also check untracked files
+python3 endus.py /path/to/repo
+python3 endus.py /path/to/repo --json /tmp/report.json   # outside the repo
+python3 endus.py . --no-history          # current files only (faster)
+python3 endus.py . --include-untracked   # also check untracked files
 ```
 
 You can point it at a subdirectory — it scans from the repository root and
@@ -94,7 +94,7 @@ oldest one the walk found) — not a proof of which commit introduced it.
 ## Tests
 
 ```bash
-python3 -m unittest -v test_gitsafescan.py
+python3 -m unittest -v test_endus.py
 ```
 
 26 tests on throwaway repos with fabricated secrets, covering: detection and

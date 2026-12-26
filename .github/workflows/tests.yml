@@ -2,7 +2,7 @@ name: tests
 
 # The scanner has had tests since it was written and no workflow ever ran
 # them: a red test could not turn anything red. This runs them, and fails
-# under 100% statement and branch coverage of gitsafescan.py (ci/coverage.sh).
+# under 100% statement and branch coverage of endus.py (ci/coverage.sh).
 on:
   push:
   pull_request:

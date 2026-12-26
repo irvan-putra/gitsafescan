@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gitsafescan - local publication-risk scanner for Git repositories.
+endus - local publication-risk scanner for Git repositories.
 
 Checks a repository's current files AND its full commit history for things
 you probably do not want on a public page: likely credentials, personal
@@ -23,9 +23,9 @@ This is a heuristic safety net, not an audit. See README.md for limits.
 Requires: Python 3.8+ and the git command-line tool. No other dependencies.
 
 Usage:
-  python3 gitsafescan.py /path/to/repo
-  python3 gitsafescan.py /path/to/repo --json /path/OUTSIDE/the/repo/report.json
-  python3 gitsafescan.py . --no-history --include-untracked
+  python3 endus.py /path/to/repo
+  python3 endus.py /path/to/repo --json /path/OUTSIDE/the/repo/report.json
+  python3 endus.py . --no-history --include-untracked
 
 Exit code: 0 = no HIGH findings, 1 = HIGH findings present, 2 = usage or
 scan error. Usable as a pre-publish check in scripts.
@@ -453,7 +453,7 @@ def print_report(findings, stats, warnings, repo_label):
     high = sum(1 for f in findings if f["severity"] == "high")
     medium = sum(1 for f in findings if f["severity"] == "medium")
     low = sum(1 for f in findings if f["severity"] == "low")
-    print("gitsafescan report for %s" % repo_label)
+    print("endus report for %s" % repo_label)
     print("  scanned: %d current files, %d unique historical file versions, %d commits"
           % (stats["files_scanned"], stats["blobs_scanned"], stats["commits"]))
     skipped = []
@@ -559,9 +559,9 @@ def main(argv=None):
         print("error: %s" % exc, file=sys.stderr)
         return 2
     except Exception:  # noqa: BLE001 - deliberate: no traceback, it can leak paths
-        print("error: scan failed unexpectedly; re-run with GITSAFESCAN_DEBUG=1 "
+        print("error: scan failed unexpectedly; re-run with ENDUS_DEBUG=1 "
               "for details", file=sys.stderr)
-        if os.environ.get("GITSAFESCAN_DEBUG"):
+        if os.environ.get("ENDUS_DEBUG"):
             import traceback
             traceback.print_exc()
         return 2
